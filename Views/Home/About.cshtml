@@ -1,0 +1,133 @@
+@{
+    ViewData["Title"] = "About Me";
+    var currentCGPA = ViewData["CGPA"] ?? "[Your CGPA]"; 
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/about.css" asp-append-version="true" />
+}
+
+<div class="about-dashboard">
+    
+    <div class="cyber-card bio-card">
+        <div class="card-header">
+            <span class="sys-text">IDENTITY_VERIFIED</span>
+            <div class="decoration-line"></div>
+        </div>
+        <h2 class="glitch-header">Hello, I'm <span class="highlight">Nesma</span></h2>
+        <p class="bio-text">
+            A Software Engineering student at Xiamen University Malaysia, obsessed with turning logic into 
+            digital reality. I don't just write code; I architect solutions. 
+            Currently exploring the intersection of <span class="code-highlight">Web Dev</span>, <span class="code-highlight">AI</span>, and <span class="code-highlight">Cloud Systems</span>.
+        </p>
+        <div class="status-indicators">
+            <div class="indicator"><span class="dot online"></span>System Online</div>
+            <div class="indicator"><span class="dot busy"></span>Compiling...</div>
+        </div>
+    </div>
+
+    <div class="cyber-card edu-card">
+        <h3>
+            <span class="icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </span> 
+            ACADEMIC_LOG
+        </h3>
+
+        <div class="log-entry">
+            <span class="time-stamp">2023 - 2027</span>
+            <h4>Xiamen University</h4>
+            <p class="degree">B.Eng. Software Engineering</p>
+            <div class="stat-box">
+                <span class="label">CGPA</span>
+                <span class="value glow-text">@currentCGPA</span>
+            </div>
+        </div>
+
+        <div class="log-entry">
+            <span class="time-stamp">FOCUS</span>
+            <ul class="mini-list">
+                <li>:: Data Structures</li>
+                <li>:: OOP Patterns</li>
+                <li>:: Cloud Arch.</li>
+                <li>:: System Arch.</li>
+                <li>:: AI Face Recog.</li>
+                <li>:: Embedded Systems</li>
+                <li>:: Intro. to Finance</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="cyber-card skills-card">
+        <h3>
+            <span class="icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </span> 
+            TECH_STACK_ARRAY
+        </h3>
+        <div class="tech-grid">
+            <div class="tech-category">
+                <h4>CORE</h4>
+                <div class="tags">
+                    <span>C#</span><span>Java</span><span>Python</span><span>SQL</span>
+                </div>
+            </div>
+            <div class="tech-category">
+                <h4>WEB</h4>
+                <div class="tags">
+                    <span>ASP.NET Core</span><span>React</span><span>Node.js</span><span>Blazor</span>
+                </div>
+            </div>
+            <div class="tech-category">
+                <h4>TOOLS</h4>
+                <div class="tags">
+                    <span>Azure</span><span>Git</span><span>Docker</span><span>Figma</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="cyber-card interests-card">
+        <h3>
+            <span class="icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="2"/></svg>
+            </span> 
+            SIDE_QUESTS
+        </h3>
+        <div class="quest-list">
+            <div class="quest-item">Gaming</div>
+            <div class="quest-item">Tech Blogs</div>
+            <div class="quest-item">Hackathons</div>
+            <div class="quest-item">Open Source</div>
+            <div class="quest-item">Tutoring</div>
+            <div class="quest-item">Club Secretary</div>
+            <div class="quest-item">Competitions</div>
+            <div class="quest-item">Designing</div>
+            <div class="quest-item">Researcher</div>
+        </div>
+    </div>
+
+    <div class="cyber-card languages-card">
+        <h3>
+            <span class="icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </span> 
+            LANGUAGES
+        </h3>
+        <div class="language-list">
+            <div class="language-item">
+                <span>Arabic</span>
+                <div class="progress-bar"><div class="fill w-100"></div></div>
+            </div>
+            <div class="language-item">
+                <span>English</span>
+                <div class="progress-bar"><div class="fill w-90"></div></div>
+            </div>
+            <div class="language-item">
+                <span>Mandarin</span>
+                <div class="progress-bar"><div class="fill w-30"></div></div>
+            </div>
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,244 @@
+/* ===========================
+   FUTURISTIC CONTACT PAGE
+   ============================ */
+
+/* --- Layout --- */
+.contact-dashboard {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+/* --- Header Styling --- */
+.contact-header {
+    text-align: left;
+}
+
+.glitch-header {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: #3D3F7B;
+    margin-bottom: 1rem;
+}
+
+.highlight {
+    color: var(--neon-pink); 
+    text-shadow: 0 0 20px rgba(255, 0, 255, 0.4);
+}
+
+.header-sub {
+    color: black;
+    font-size: 1.2rem;
+    max-width: 600px;
+    line-height: 1.6;
+    padding: 1.5rem 0;
+    justify-content: left;
+}
+
+
+
+/* --- Contact Grid (2x2 Layout) --- */
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 1.5rem;
+}
+
+/* --- CYBER CARD STYLE --- */
+.cyber-card {
+    background: linear-gradient(135deg, #3D3F7B, #2f2f43);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    text-decoration: none; 
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.contact-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--neon-blue);
+    box-shadow: 0 10px 30px rgba(0, 243, 255, 0.15);
+    background: linear-gradient(135deg, #45488f, #36364d); 
+}
+
+/* --- Minimalist Icon Styling --- */
+.icon-box {
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.05); 
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+    
+    color: #fff; 
+}
+
+.icon-box svg {
+    width: 28px;
+    height: 28px;
+    stroke-width: 1.5; 
+}
+
+.contact-card:hover .icon-box {
+    border-color: var(--neon-pink);
+    box-shadow: 0 0 15px rgba(255, 0, 255, 0.3); 
+    color: var(--neon-pink);
+    transform: scale(1.1);
+    
+    background: rgba(255, 255, 255, 0.1); 
+}
+
+.small-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: transparent; 
+    border: none;
+    padding: 0;
+    justify-content: flex-start;
+}
+
+.small-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+/* Card Text Info */
+.card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    flex-grow: 1;
+}
+
+.card-info h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: var(--neon-blue);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.card-info span {
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* Arrow Animation */
+.hover-arrow {
+    color: var(--neon-blue);
+    font-size: 1.5rem;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: all 0.3s ease;
+}
+
+.contact-card:hover .hover-arrow {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* --- Bottom Panels --- */
+.bottom-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1.5rem;
+}
+
+.panel-card {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.panel-card h3 {
+    color: white;
+    font-size: 1.3rem;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+/* Tags for Collaboration */
+.tags-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+}
+
+.tag {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    color: #ccc;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.panel-card:hover .tag {
+    border-color: var(--neon-blue);
+    background: rgba(0, 243, 255, 0.1);
+    color: white;
+}
+
+/* Status Indicators */
+.status-row {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: white;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    background: #00ff00;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #00ff00;
+    animation: pulseDot 2s infinite;
+}
+
+@keyframes pulseDot {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+.response-time {
+    color: #888;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+    .bottom-grid {
+        grid-template-columns: 1fr;
+    }
+    .glitch-header {
+        font-size: 2.5rem;
+    }
+}

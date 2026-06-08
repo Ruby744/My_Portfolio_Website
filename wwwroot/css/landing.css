@@ -1,0 +1,280 @@
+/* ============================================
+   LANDING PAGE STYLES (Cyber Theme)
+   ============================================ */
+
+:root {
+    --neon-blue: #00f3ff;
+    --neon-pink: #ff00ff;
+    --bg-dark: #1a1a2e;
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+@font-face {
+    font-family: 'Tektur';
+    src: url('/fonts/static/Tektur-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif, 'Tektur', sans-serif;
+    overflow: hidden;
+    cursor: none;
+    
+    background: linear-gradient(135deg, #0f0c29, #302b63, #5c034f);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    height: 100vh;
+    color: white;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ============================================
+   SMOKE EFFECT
+   ============================================ */
+
+.smoke-particle {
+    position: fixed;
+    pointer-events: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 243, 255, 0.4), transparent);
+    animation: smokeFade 2s ease-out forwards;
+    z-index: 1000;
+}
+
+@keyframes smokeFade {
+    0% {
+        transform: scale(1) translateY(0);
+        opacity: 0.6;
+    }
+    100% {
+        transform: scale(3) translateY(-50px);
+        opacity: 0;
+    }
+}
+
+/* ============================================
+   CUSTOM CURSOR
+   ============================================ */
+
+.custom-cursor {
+    position: fixed;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--neon-blue);
+    box-shadow: 0 0 10px var(--neon-blue);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.2s ease;
+    mix-blend-mode: normal;
+}
+
+.custom-cursor.clicked {
+    transform: scale(1.5);
+    background: var(--neon-pink);
+    border-color: var(--neon-pink);
+}
+
+/* ============================================
+   CONTAINER (Text Side)
+   ============================================ */
+
+.landing-container {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    justify-content: center;
+    padding: 0 50px;
+    text-align: center;
+    z-index: 10;
+    animation: fadeIn 1.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================
+   PHOTO SECTION
+   ============================================ */
+
+.photo-container {
+    position: fixed;
+    height: 80vh; 
+    width: 80vh;
+    left: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    overflow: hidden;
+    z-index: 10;
+    border-radius: 50%;
+    opacity: 0; 
+    animation: simpleFadeIn 1.5s ease-out forwards;
+}
+
+@keyframes simpleFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.photo-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+/* ============================================
+   TEXT STYLES
+   ============================================ */
+
+.welcome-message {
+    font-size: 3.5rem; 
+    color: #fff;
+    text-shadow: 0 0 20px rgba(255, 0, 255, 0.4);
+    margin-bottom: 4rem;
+    animation: slideUp 1s ease-out 0.7s backwards;
+    font-weight: 800;
+    letter-spacing: 2px;
+    font-family: 'Tektur', sans-serif;
+    line-height: 1.4;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================
+   ENTER BUTTON
+   ============================================ */
+
+.enter-button {
+    display: inline-block;
+    padding: 1.5rem 4rem;
+    
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    
+    color: #fff;
+    text-decoration: none;
+    border-radius: 50px;
+    font-size: 1.5rem;
+    font-weight: 600;
+    
+    border: 1px solid var(--neon-blue);
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.2);
+    
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    animation: slideUp 1s ease-out 0.9s backwards;
+    position: relative;
+    overflow: hidden;
+    cursor: none;
+}
+
+/* The Expanding Circle Effect */
+.enter-button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: var(--neon-blue);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+    opacity: 0.1;
+}
+
+.enter-button:hover::before {
+    width: 400px;
+    height: 400px;
+    opacity: 0.2;
+}
+
+.enter-button:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 0 30px rgba(255, 0, 255, 0.4);
+    border-color: var(--neon-pink);
+}
+
+.enter-button span {
+    position: relative;
+    z-index: 1;
+    color: var(--neon-blue);
+    transition: color 0.3s ease;
+}
+
+.enter-button:hover span {
+    color: var(--neon-pink); 
+    text-shadow: 0 0 10px var(--neon-pink);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 992px) {
+    body {
+        cursor: auto;
+        overflow-y: auto; 
+    }
+
+    .custom-cursor {
+        display: none;
+    }
+
+    .enter-button {
+        cursor: pointer;
+        padding: 1rem 3rem;
+        font-size: 1.2rem;
+    }
+
+    .photo-container {
+        position: relative;
+        width: 250px;
+        height: 250px;
+        margin: 4rem auto 2rem;
+        top: auto;
+        left: auto;
+        transform: none;
+    }
+
+    .landing-container {
+        position: relative;
+        width: 100%;
+        top: auto;
+        right: auto;
+        bottom: auto;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .welcome-message {
+        font-size: 2rem;
+        padding: 0 1rem;
+        margin-bottom: 3rem;
+    }
+}

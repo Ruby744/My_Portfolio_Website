@@ -1,0 +1,113 @@
+@model List<My_Potfolio_Website.Models.Project>
+
+@{
+    ViewData["Title"] = "Portfolio";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/portfolio.css" asp-append-version="true" />
+}
+
+<div class="portfolio-dashboard">
+    
+    <div class="portfolio-header">
+        <h2 class="glitch-header">Project <span class="highlight">Archive</span></h2>
+        <p class="header-sub">// DEPLOYED SYSTEMS & EXPERIMENTS</p>
+    </div>
+
+    <div class="projects-grid">
+        @foreach (var project in Model)
+        {
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="folder-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                    </div>
+                    <span class="project-duration">@project.Duration</span>
+                </div>
+
+                <h3>@project.Title</h3>
+
+                <ul class="features-list">
+                    @foreach (var feature in project.Features)
+                    {
+                        <li>@feature</li>
+                    }
+                </ul>
+
+                <div class="tech-stack">
+                    @if (!string.IsNullOrEmpty(project.Technologies))
+                    {
+                        var techs = project.Technologies.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+                        foreach (var tech in techs)
+                        {
+                            <span class="tech-tag">@tech.Trim()</span>
+                        }
+                    }
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="credentials-section">
+        
+        <div class="credential-card">
+            <h3>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+                Achievements
+            </h3>
+            <ul class="cred-list">
+                <li class="cred-item">
+                    <svg class="check-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    Dean's List (Sem 1 & 2, 2024)
+                </li>
+                <li class="cred-item">
+                    <svg class="check-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    Winner - Uni Hackathon 2024
+                </li>
+                <li class="cred-item">
+                    <svg class="check-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    Participant - Google Code Jam
+                </li>
+            </ul>
+        </div>
+
+        <div class="credential-card">
+            <h3>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                Certifications
+            </h3>
+            <ul class="cred-list">
+                <li class="cred-item">
+                    MS Certified: Azure Fundamentals
+                </li>
+                <li class="cred-item">
+                    AWS Cloud Practitioner
+                </li>
+                <li class="cred-item">
+                    Web Dev Bootcamp (Udemy)
+                </li>
+            </ul>
+        </div>
+
+        <div class="credential-card">
+            <h3>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                In Progress
+            </h3>
+            <ul class="cred-list">
+                <li class="cred-item">
+                    Campus Event Mobile App
+                </li>
+                <li class="cred-item">
+                    Open Source Contributions
+                </li>
+                <li class="cred-item">
+                    Blazor Personal Blog
+                </li>
+            </ul>
+        </div>
+
+    </div>
+
+</div>

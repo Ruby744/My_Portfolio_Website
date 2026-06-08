@@ -1,0 +1,236 @@
+/* ============================================
+   FUTURISTIC PORTFOLIO (Project Archive)
+   ============================================ */
+
+/* --- Layout --- */
+.portfolio-dashboard {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+}
+
+/* --- Header --- */
+.portfolio-header {
+    text-align: left;
+    position: relative;
+}
+
+.glitch-header {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: #3D3F7B;
+    margin-bottom: 0.5rem;
+}
+
+.highlight {
+    color: var(--neon-blue);
+    text-shadow: 0 0 20px rgba(0, 243, 255, 0.4);
+}
+
+.header-sub {
+    font-family: 'Roboto Mono', monospace;
+    color: #aaa;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 1.5rem 0;
+}
+
+/* --- 1. PROJECTS GRID --- */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 2rem;
+}
+
+.project-card {
+    background: linear-gradient(135deg, #3D3F7B, #2f2f43);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.project-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--neon-pink);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), 0 0 15px rgba(255, 0, 255, 0.2);
+    z-index: 1;
+}
+
+/* Card Header */
+.project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 1rem;
+}
+
+.folder-icon {
+    width: 45px;
+    height: 45px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--neon-blue);
+}
+
+.folder-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.project-duration {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 0.75rem;
+    color: #888;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 0.3rem 0.6rem;
+    border-radius: 4px;
+}
+
+/* Card Content */
+.project-card h3 {
+    color: white;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.features-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem 0;
+    flex-grow: 1; /* Pushes tech stack to bottom */
+}
+
+.features-list li {
+    color: #ccc;
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+    padding-left: 1.2rem;
+    position: relative;
+}
+
+.features-list li::before {
+    content: '>';
+    position: absolute;
+    left: 0;
+    color: var(--neon-pink);
+    font-weight: bold;
+    font-family: 'Roboto Mono';
+}
+
+/* Tech Stack Tags */
+.tech-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: auto; 
+}
+
+.tech-tag {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--neon-blue);
+    background: rgba(0, 243, 255, 0.1);
+    padding: 0.3rem 0.6rem;
+    border-radius: 4px;
+    border: 1px solid rgba(0, 243, 255, 0.2);
+}
+
+/* --- 2. CREDENTIALS SECTION (Bottom Panels) --- */
+.credentials-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr; 
+    gap: 1.5rem;
+}
+
+.credential-card {
+    border: 1px solid var(--neon-pink);
+    border-radius: 16px;
+    padding: 1.5rem;
+    justify-content: center;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;  
+}
+
+.credential-card h3 {
+    color: var(--neon-pink);
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    gap: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 1rem;
+}
+
+.credential-card h3 svg {
+    width: 20px;
+    height: 20px;
+    color: var(--neon-pink);
+}
+
+/* Credential List Items */
+.cred-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    justify-content: center; 
+    width: 100%; 
+}
+
+.cred-item {
+    display: flex;
+    gap: 0.8rem;
+    color: black;
+    font-size: 0.95rem;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+    padding-bottom: 0.8rem;
+     justify-content: center; 
+    width: 100%; 
+}
+
+.cred-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.check-icon {
+    color: #3D3F7B; 
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+/* --- Responsive --- */
+@media (max-width: 992px) {
+    .credentials-section {
+        grid-template-columns: 1fr; 
+    }
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+}

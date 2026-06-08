@@ -1,0 +1,105 @@
+@{
+    ViewData["Title"] = "Contact";
+
+    var email = ViewData["Email"] ?? "nesma.saif@xmu.edu.my";
+    var linkedInUrl = ViewData["LinkedInUrl"] ?? "#";
+    var linkedInHandle = ViewData["LinkedInHandle"] as string ?? "Nesma Saif";
+    var gitHubUrl = ViewData["GitHubUrl"] ?? "#";
+    var gitHubHandle = ViewData["GitHubHandle"] as string ?? "NesmaGamil";
+    var location = ViewData["Location"] ?? "Sepang, Selangor";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/contact.css" asp-append-version="true" />
+}
+
+<div class="contact-dashboard">
+    
+    <div class="contact-header">
+        <h2 class="glitch-header">Let's <span class="highlight">Connect</span></h2>
+        <p class="header-sub">
+            Have a project in mind or want to discuss the latest in tech? 
+            My digital channels are always open.
+        </p>
+    </div>
+
+<div class="contact-grid">
+        
+        <a href="mailto:@email" class="cyber-card contact-card email-card">
+            <div class="icon-box">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+            </div>
+            <div class="card-info">
+                <h3>Email</h3>
+                <span>@email</span>
+            </div>
+            <div class="hover-arrow">→</div>
+        </a>
+
+        <a href="@linkedInUrl" target="_blank" class="cyber-card contact-card linkedin-card">
+            <div class="icon-box">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+            </div>
+            <div class="card-info">
+                <h3>LinkedIn</h3>
+                <span>@linkedInHandle</span>
+            </div>
+            <div class="hover-arrow">→</div>
+        </a>
+
+        <a href="@gitHubUrl" target="_blank" class="cyber-card contact-card github-card">
+            <div class="icon-box">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+            </div>
+            <div class="card-info">
+                <h3>GitHub</h3>
+                <span>@gitHubHandle</span>
+            </div>
+            <div class="hover-arrow">→</div>
+        </a>
+
+        <div class="cyber-card contact-card location-card">
+            <div class="icon-box">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            </div>
+            <div class="card-info">
+                <h3>Location</h3>
+                <span>@location</span>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="bottom-grid">
+        
+        <div class="cyber-card panel-card">
+            <h3>
+                <div class="icon-box small-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                </div>
+                Collaboration
+            </h3>
+            <div class="tags-container">
+                <span class="tag">Open Source</span>
+                <span class="tag">Research</span>
+                <span class="tag">Hackathons</span>
+                <span class="tag">Freelance</span>
+            </div>
+        </div>
+
+        <div class="cyber-card panel-card">
+            <h3>
+                <div class="icon-box small-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                </div>
+                Status
+            </h3>
+            <div class="status-row">
+                <span class="status-dot online"></span>
+                <span>Open to Opportunities</span>
+            </div>
+            <p class="response-time">Typ. Response: &lt; 24 Hours</p>
+        </div>
+
+    </div>
+</div>

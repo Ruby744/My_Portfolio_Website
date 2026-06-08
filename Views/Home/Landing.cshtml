@@ -1,0 +1,36 @@
+@{
+    Layout= null;
+    ViewData["Title"] = "Nesma";
+}
+
+<!DOCTYPE html>
+<html lang = en>
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Portfolio</title>
+    
+    <link rel="stylesheet" href="~/css/landing.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="custom-cursor"></div>
+    <div class="particle-bg" id="particleContainer"></div>
+
+    <div class="photo-container">
+        <img src="~/images/nesma.png" alt="Nesma Gamil"/>
+    </div>
+
+    <div class="landing-container">
+        <div class="landing-text-content">
+            <p class="welcome-message">
+                Welcome to my digital space. 
+            </p>
+            <a asp-controller="Home" asp-action="Index" class="enter-button">
+                <span>Enter Portfolio</span>
+            </a>
+        </div>
+    </div>
+
+    <script src="~/js/landing.js" asp-append-version="true"></script>
+</body>
+</html>

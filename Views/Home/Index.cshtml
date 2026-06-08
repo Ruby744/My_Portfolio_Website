@@ -1,0 +1,104 @@
+﻿@{
+    ViewData["Title"] = "Home";
+    var myName = ViewData["YourName"] ?? "[Your Name]";
+    var roles = ViewBag.Roles as List<My_Potfolio_Website.Controllers.Role>;
+}
+
+<link rel="stylesheet" href="~/css/home.css" />
+
+<div class="home-page">
+    <div class="floating-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+
+    <div class="hero-section">
+        <p class="hero-title">
+            I'm @myName, a <span class="typing-effect">Software Engineering</span>
+        </p>
+        <p class="hero-subtitle-intro">
+            A passionate student at Xiamen University Malaysia, dedicated to creating 
+            innovative solutions through code and turning ideas into reality.
+        </p>
+    </div>
+
+    <h2 class="section-heading">What I Do</h2>
+    <div class="feature-grid">
+        @if (roles != null)
+        {
+            foreach (var role in roles)
+            {
+                <div class="feature-card">
+                    <h3>@role.Title</h3>
+                    <p>@role.Description</p>
+                </div>
+            }
+        }
+
+    </div>
+
+    <h2 class="section-heading">By the Numbers</h2>
+    <div class="stats-grid">
+        <div class="stat-item">
+            <span class="stat-number">3+</span>
+            <span class="stat-label">Years of Study</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">10+</span>
+            <span class="stat-label">Projects Completed</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">5+</span>
+            <span class="stat-label">Technologies</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">∞</span>
+            <span class="stat-label">possibilities</span>
+        </div>
+    </div>
+
+    <h2 class="section-heading">Explore My Portfolio</h2>
+    <div class="feature-grid">
+        <a asp-controller="Home" asp-action="About" class="feature-card-link">
+            <div class="feature-card">
+                <h3 class="secondary">About me</h3>
+                <p>
+                    Learn more about my educational background, technical skills, 
+                    and professional journey in software engineering.
+                </p>
+            </div>
+        </a>
+
+        <a asp-controller="Home" asp-action="Portfolio" class="feature-card-link">
+            <div class="feature-card">
+                 <h3 class="secondary">Portfolio</h3>
+                 <p>
+                     Check out my projects, achievements, and certifications that 
+                     showcase my skills and dedication.
+                </p>
+            </div>
+        </a>
+
+        <a asp-controller="Home" asp-action="Contact" class="feature-card-link">
+            <div class="feature-card">
+                <h3 class="secondary">Get In Touch</h3>
+                <p>
+                    Want to collaborate or just say hi? Find all the ways you 
+                    can reach out and connect with me.
+                </p>
+            </div>
+        </a>
+    </div>
+
+    <div class="quote-section">
+        <p>
+            "The only way to do great work is to love what you do."
+        </p>
+        <p class="quote-author">
+            - Steve Jobs
+        </p>
+    </div>
+</div>
+
+<script src="~/js/home.js"></script>
